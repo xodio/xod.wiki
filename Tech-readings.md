@@ -1,0 +1,9 @@
+## Functional Programming
+
+- [Thinking in Ramda](http://randycoulman.com/blog/categories/thinking-in-ramda/)
+- [Proffesor Frisby’s Mostly Adequate Guide to Functional Programming](https://www.gitbook.com/book/drboolean/mostly-adequate-guide/details)
+- [Personal Thoughts on the Current Functional Programming Bandwagon](http://www.akitaonrails.com/2015/10/28/personal-thoughts-on-the-current-functional-programming-bandwagon)
+
+## Code Organization
+
+- [The Case for Monorepos](https://medium.com/@bebraw/the-case-for-monorepos-907c1361708a)
