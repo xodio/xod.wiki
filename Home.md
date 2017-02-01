@@ -1,4 +1,4 @@
 - [XOD staging](http://xod.show/)
 - [Documentation](http://xod.show/docs/)
-- [`xod-project` Documentation](http://xod.show/docs/dev/xod-project/)
+- [`xod-project` documentation](http://xod.show/docs/dev/xod-project/)
 - [Web IDE](http://xod.show/ide/)
