@@ -2,3 +2,4 @@
 - [Documentation](http://xod.show/docs/)
 - [`xod-project` documentation](http://xod.show/docs/dev/xod-project/)
 - [Web IDE](http://xod.show/ide/)
+- [Glossary](http://xod.show/program-structure/)
