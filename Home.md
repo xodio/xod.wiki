@@ -1,1 +1,3 @@
-Welcome to the xod wiki!
+- [Main XOD site](http://xod.show/)
+- [Documentation](http://xod.show/docs/)
+- [`xod-project` Documentation](http://xod.show/docs/dev/xod-project/)
