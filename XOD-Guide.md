@@ -13,151 +13,117 @@
 ## v2
 
 ```typescript
-namespace v2 {
-  type Author = string;
-  type Category = 'configuration' | 'hardware' | 'io' | 'patch';
-  type Description = string;
-  type Label = string;
-  type License = 'Apache-2.0' | 'GPL-3.0' | 'GPL-3.0+' | 'MIT';
-  type NodePosition = {
+// todo: harden by incorporating [](https://github.com/Microsoft/TypeScript/pull/12114) into [](https://github.com/YousefED/typescript-json-schema)
+
+export namespace v2 {
+  export type Author = string;
+  export type DataType = 'bool' | 'number' | 'pulse' | 'string';
+  export type DataValue = boolean | number | string;
+  export type Description = string;
+  export type Label = string;
+  export type License = 'Apache-2.0' | 'GPL-3.0' | 'GPL-3.0+' | 'MIT';
+  export type Link = {
+    id: LinkId
+    input: PinRef
+    output: PinRef
+  };
+  export type LinkId = string;
+  export type Node = {
+    id: NodeId
+    description: Description
+    label: Label
+    position: NodePosition
+    type: PatchPath
+  };
+  export type NodeId = string;
+  export type NodePosition = {
     x: number
     y: number
   };
-  type PatchPointer = string;
-  type Path = string;
-  type PinDirection = 'input' | 'output';
-  type PinMode = 'pin';
-  type PinRef = {
-    nodeId: UUID
-    pinKey: Label | UUID
+  export type PatchPath = string;
+  export type Pin = {
+    description: Description
+    direction: PinDirection
+    key: PinKey
+    label: Label
+    order: number
+    type: DataType
+    value: DataValue
   };
-  type PinType = 'bool' | 'number' | 'pulse' | 'string';
-  type Platform = 'any' | 'espruino' | 'nodejs';
-  type ShortId = string;
-  type Source = string;
-  type UUID = string;
+  export type PinDirection = 'input' | 'output';
+  export type PinId = string;
+  export type PinKey = PinId | Label;
+  export type PinRef = {
+    nodeId: NodeId
+    pinKey: PinKey
+  };
+  export type Platform = 'any' | 'espruino' | 'nodejs';
+  export type ProjectMeta = {
+    authors: Author[]
+    description: Description
+    license: License
+  };
+  export type Source = string;
 
-  namespace ir {
-    type Project = Meta & {
-      patches: {[key in PatchPointer]: Patch}
+  export namespace ir {
+    export type Project = ProjectMeta & {
+      patches: {
+        [patchPath: /*PatchPath*/string]: Patch
+      }
     };
 
-    type Meta = {
-      authors: Author[]
-      description: Description
-      license: License
-    };
-
-    type Patch = {
-      impls: {[key in Platform]: Implementation}
+    export type Patch = {
+      impls: {
+        [platform: /*Platform*/string]: Source
+      }
       label: Label
-      links: {[key in ShortId]: Link}
-      nodes: {[key in ShortId]: Node}
-      pins: {[key in Label | ShortId]: Pin}
+      links: {
+        [linkId: /*LinkId*/string]: Link
+      }
+      nodes: {
+        [nodeId: /*NodeId*/string]: Node
+      }
+      path: PatchPath
+      pins: {
+        [pinKey: /*PinKey*/string]: Pin
+      }
     };
-
-    type Node = {
-      id: ShortId
-      pins: {[key in Label]: { // TODO: what's that?
-        curried: boolean
-        value: 'once'
-      }}
-      position: NodePosition
-      type: PatchPointer
-    };
-
-    type Link = {
-      id: ShortId
-      input: PinRef
-      output: PinRef
-    };
-
-    type Pin = {
-      direction: PinDirection
-      key: Label | ShortId
-      type: PinType
-    };
-
-    type Implementation = Source;
   }
 
-  namespace fs {
-    type Project = ProjectMetaFile & {[key in Label]: Patch};
-
-    type Patch = PlatformAgnosticPatch | PlatformSpecificPatch | InputTerminalPatch | OutputTerminalPatch;
-
-    type PlatformAgnosticPatch = PatchMetaFile & PatchDefinitionFile;
-
-    type PlatformSpecificPatch = PatchMetaFile & PatchImplementationFile;
-
-    type InputTerminalPatch = PatchMetaFile;
-
-    type OutputTerminalPatch = PatchMetaFile;
-
-    type ProjectMetaFile = {
-      'project.xod': {
-        libs: Path[]
-        meta: {
-          author: Author
-          name: string
-        }
-      }
+  export namespace fs {
+    export type Project = ProjectMetaFile & {
+      [patchPath: /*PatchPath*/string]: Patch
     };
 
-    type PatchDefinitionFile = {
+    export type Patch =
+      TerminalPatch |
+      PatchMetaFile & PatchDefinitionFile |
+      PatchMetaFile & PatchImplementationFile |
+      PatchMetaFile & PatchDefinitionFile & PatchImplementationFile;
+
+    export type TerminalPatch = PatchMetaFile;
+
+    export type ProjectMetaFile = {
+      'project.xod': ProjectMeta
+    };
+
+    export type PatchDefinitionFile = {
       'patch.xodp': {
-        links: {[id in typeof Link.id]: Link}
-        nodes: {[id in typeof Node.id]: Node}
+        links: Link[]
+        nodes: Node[]
       }
     };
 
-    type PatchMetaFile = {
+    export type PatchMetaFile = {
       'patch.xodm': {
-        category: Category
         label: Label
-        patchNode: boolean
-        pins: {[id in typeof Pin.nodeId]: Pin}
-        properties: { // TODO: what's that?
-          key: Label
-          label: Label
-          type: 'string'
-          value: Label
-          widget: 'IOLabel'
-        }[]
-        pure: boolean
+        pins: Pin[]
       }
     };
 
-    type Node = {
-      id: UUID
-      position: NodePosition
-      properties: {
-        label: Label
-        pinLabel: Label
-      }
-      typeId: PatchPointer
+    export type PatchImplementationFile = {
+      [platform: /*Platform*/string]: Source
     };
-
-    type Link = {
-      id: UUID
-      pins: PinRef
-    };
-
-    type Pin = {
-      description: Description
-      direction: PinDirection
-      index: number
-      injected: boolean
-      key: Label | UUID // TODO: what's that?
-      label: Label
-      modes: PinMode
-      nodeId: UUID
-      pinLabel: Label
-      type: PinType
-      value: PinType
-    };
-
-    type PatchImplementationFile = {[key in Platform]: Source};
   }
 }
 ```
@@ -170,43 +136,43 @@ See `v2.ir`.
 
 ```
 /xod-stdlib/
-└── xod                     # (1) `v2.fs.Project` username
-    └── core                # (2) `v2.fs.Project` namespacing (arbitrary folder levels)
-        ├── and             # (3) `v2.fs.PlatformSpecificPatch` folder
+└── xod                     # (1) `v2.fs.Project` owner
+    └── core                # (2) `v2.fs.Project` arbitrary folder structure
+        ├── and             # (3) Platform-specific `v2.fs.Patch` folder
         │   ├── any.js      # (4) `v2.fs.PatchImplementationFile` file
         │   └── patch.xodm  # (5) `v2.fs.PatchMetaFile` file
         ...
-        ├── button          # (3) `v2.fs.PlatformSpecificPatch` folder
+        ├── button          # (3) Platform-specific `v2.fs.Patch` folder
         │   ├── espruino.js
         │   └── patch.xodm
         ...
-        ├── choose_range    # (6) `v2.fs.PlatformAgnosticPatch` folder
+        ├── choose_range    # (6) Platform-agnostic `v2.fs.Patch` folder
         │   ├── patch.xodm  # (5) `v2.fs.PatchMetaFile` file
         │   └── patch.xodp  # (7) `v2.fs.PatchDefinitionFile` file
         ...
-        ├── file_read       # (3) `v2.fs.PlatformSpecificPatch` folder
+        ├── file_read       # (3) Platform-specific `v2.fs.Patch` folder
         │   ├── nodejs.js
         │   └── patch.xodm
         ...
-        ├── inputBool       # (8) `v2.fs.InputTerminalPatch` folder
+        ├── inputBool       # (8) Input `v2.fs.TerminalPatch` folder
         │   └── patch.xodm  # (7) `v2.fs.PatchMetaFile` file
         ...
-        ├── outputBool      # (9) `v2.fs.OutputTerminalPatch` folder
+        ├── outputBool      # (9) Output `v2.fs.TerminalPatch` folder
         │   └── patch.xodm  # (7) `v2.fs.PatchMetaFile` file
         ...
         ├── project.xod     # (10) `v2.fs.ProjectMetaFile` file
         ...
 ```
 
-- (1) `v2.fs.Project` username
-- (2) `v2.fs.Project` namespacing (arbitrary folder levels)
-- (3) `v2.fs.PlatformSpecificPatch` folder
+- (1) `v2.fs.Project` owner
+- (2) `v2.fs.Project` arbitrary folder structure
+- (3) Platform-specific `v2.fs.Patch` folder
 - (4) `v2.fs.PatchImplementationFile` file
 - (5) `v2.fs.PatchMetaFile` file
-- (6) `v2.fs.PlatformAgnosticPatch` folder
+- (6) Platform-agnostic `v2.fs.Patch` folder
 - (7) `v2.fs.PatchDefinitionFile` file
-- (8) `v2.fs.InputTerminalPatch` folder
-- (9) `v2.fs.OutputTerminalPatch` folder
+- (8) Input `v2.fs.TerminalPatch` folder
+- (9) Output `v2.fs.TerminalPatch` folder
 - (10) `v2.fs.ProjectMetaFile` file
 
 ### {IR → FS} transformation

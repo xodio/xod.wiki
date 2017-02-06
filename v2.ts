@@ -1,147 +1,113 @@
-namespace v2 {
-  type Author = string;
-  type Category = 'configuration' | 'hardware' | 'io' | 'patch';
-  type Description = string;
-  type Label = string;
-  type License = 'Apache-2.0' | 'GPL-3.0' | 'GPL-3.0+' | 'MIT';
-  type NodePosition = {
+// todo: harden by incorporating [](https://github.com/Microsoft/TypeScript/pull/12114) into [](https://github.com/YousefED/typescript-json-schema)
+
+export namespace v2 {
+  export type Author = string;
+  export type DataType = 'bool' | 'number' | 'pulse' | 'string';
+  export type DataValue = boolean | number | string;
+  export type Description = string;
+  export type Label = string;
+  export type License = 'Apache-2.0' | 'GPL-3.0' | 'GPL-3.0+' | 'MIT';
+  export type Link = {
+    id: LinkId
+    input: PinRef
+    output: PinRef
+  };
+  export type LinkId = string;
+  export type Node = {
+    id: NodeId
+    description: Description
+    label: Label
+    position: NodePosition
+    type: PatchPath
+  };
+  export type NodeId = string;
+  export type NodePosition = {
     x: number
     y: number
   };
-  type PatchPointer = string;
-  type Path = string;
-  type PinDirection = 'input' | 'output';
-  type PinMode = 'pin';
-  type PinRef = {
-    nodeId: UUID
-    pinKey: Label | UUID
+  export type PatchPath = string;
+  export type Pin = {
+    description: Description
+    direction: PinDirection
+    key: PinKey
+    label: Label
+    order: number
+    type: DataType
+    value: DataValue
   };
-  type PinType = 'bool' | 'number' | 'pulse' | 'string';
-  type Platform = 'any' | 'espruino' | 'nodejs';
-  type ShortId = string;
-  type Source = string;
-  type UUID = string;
+  export type PinDirection = 'input' | 'output';
+  export type PinId = string;
+  export type PinKey = PinId | Label;
+  export type PinRef = {
+    nodeId: NodeId
+    pinKey: PinKey
+  };
+  export type Platform = 'any' | 'espruino' | 'nodejs';
+  export type ProjectMeta = {
+    authors: Author[]
+    description: Description
+    license: License
+  };
+  export type Source = string;
 
-  namespace ir {
-    type Project = Meta & {
-      patches: {[key in PatchPointer]: Patch}
+  export namespace ir {
+    export type Project = ProjectMeta & {
+      patches: {
+        [patchPath: /*PatchPath*/string]: Patch
+      }
     };
 
-    type Meta = {
-      authors: Author[]
-      description: Description
-      license: License
-    };
-
-    type Patch = {
-      impls: {[key in Platform]: Implementation}
+    export type Patch = {
+      impls: {
+        [platform: /*Platform*/string]: Source
+      }
       label: Label
-      links: {[key in ShortId]: Link}
-      nodes: {[key in ShortId]: Node}
-      pins: {[key in Label | ShortId]: Pin}
+      links: {
+        [linkId: /*LinkId*/string]: Link
+      }
+      nodes: {
+        [nodeId: /*NodeId*/string]: Node
+      }
+      path: PatchPath
+      pins: {
+        [pinKey: /*PinKey*/string]: Pin
+      }
     };
-
-    type Node = {
-      id: ShortId
-      pins: {[key in Label]: { // TODO: what's that?
-        curried: boolean
-        value: 'once'
-      }}
-      position: NodePosition
-      type: PatchPointer
-    };
-
-    type Link = {
-      id: ShortId
-      input: PinRef
-      output: PinRef
-    };
-
-    type Pin = {
-      direction: PinDirection
-      key: Label | ShortId
-      type: PinType
-    };
-
-    type Implementation = Source;
   }
 
-  namespace fs {
-    type Project = ProjectMetaFile & {[key in Label]: Patch};
-
-    type Patch = PlatformAgnosticPatch | PlatformSpecificPatch | InputTerminalPatch | OutputTerminalPatch;
-
-    type PlatformAgnosticPatch = PatchMetaFile & PatchDefinitionFile;
-
-    type PlatformSpecificPatch = PatchMetaFile & PatchImplementationFile;
-
-    type InputTerminalPatch = PatchMetaFile;
-
-    type OutputTerminalPatch = PatchMetaFile;
-
-    type ProjectMetaFile = {
-      'project.xod': {
-        libs: Path[]
-        meta: {
-          author: Author
-          name: string
-        }
-      }
+  export namespace fs {
+    export type Project = ProjectMetaFile & {
+      [patchPath: /*PatchPath*/string]: Patch
     };
 
-    type PatchDefinitionFile = {
+    export type Patch =
+      TerminalPatch |
+      PatchMetaFile & PatchDefinitionFile |
+      PatchMetaFile & PatchImplementationFile |
+      PatchMetaFile & PatchDefinitionFile & PatchImplementationFile;
+
+    export type TerminalPatch = PatchMetaFile;
+
+    export type ProjectMetaFile = {
+      'project.xod': ProjectMeta
+    };
+
+    export type PatchDefinitionFile = {
       'patch.xodp': {
-        links: {[id in typeof Link.id]: Link}
-        nodes: {[id in typeof Node.id]: Node}
+        links: Link[]
+        nodes: Node[]
       }
     };
 
-    type PatchMetaFile = {
+    export type PatchMetaFile = {
       'patch.xodm': {
-        category: Category
         label: Label
-        patchNode: boolean
-        pins: {[id in typeof Pin.nodeId]: Pin}
-        properties: { // TODO: what's that?
-          key: Label
-          label: Label
-          type: 'string'
-          value: Label
-          widget: 'IOLabel'
-        }[]
-        pure: boolean
+        pins: Pin[]
       }
     };
 
-    type Node = {
-      id: UUID
-      position: NodePosition
-      properties: {
-        label: Label
-        pinLabel: Label
-      }
-      typeId: PatchPointer
+    export type PatchImplementationFile = {
+      [platform: /*Platform*/string]: Source
     };
-
-    type Link = {
-      id: UUID
-      pins: PinRef
-    };
-
-    type Pin = {
-      description: Description
-      direction: PinDirection
-      index: number
-      injected: boolean
-      key: Label | UUID // TODO: what's that?
-      label: Label
-      modes: PinMode
-      nodeId: UUID
-      pinLabel: Label
-      type: PinType
-      value: PinType
-    };
-
-    type PatchImplementationFile = {[key in Platform]: Source};
   }
 }
