@@ -26,7 +26,7 @@ export namespace v2 {
 
   export type Label = string;
 
-  export type License = 'Apache-2.0' | 'GPL-3.0' | 'GPL-3.0+' | 'MIT';
+  export type License = string;
 
   export type Link = {
     id: LinkId
@@ -35,6 +35,8 @@ export namespace v2 {
   };
 
   export type LinkId = string;
+
+  export type Name = string;
 
   export type Node = {
     id: NodeId
@@ -67,14 +69,14 @@ export namespace v2 {
 
   export type PinId = string;
 
-  export type PinKey = PinId | Label;
+  export type PinKey = PinId | Name;
 
   export type PinRef = {
     nodeId: NodeId
     pinKey: PinKey
   };
 
-  export type Platform = 'any' | 'espruino' | 'nodejs';
+  export type Platform = Name;
 
   export type ProjectMeta = {
     authors: Author[]
