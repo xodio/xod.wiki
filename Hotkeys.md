@@ -2,6 +2,17 @@ The table below summarizes all hotkeys the IDE have or should have. This is a si
 
 The table is sorted lexicographically by action keys.
 
+## Legend
+
+- :desktop_computer: desktop IDE only
+- :ghost: developer’s version only
+- :+1: works correctly 
+- :bug: not works or works incorrectly
+- :pushpin: native browser keystroke that should be preserved
+- :smiling_imp: native browser keystroke that’s overriden
+
+## Hotkeys
+
 | Shortcut      | Mode    | Action  |  Done?  |
 | ------------- | ------- | ------- | ------- |
 | BKSPACE       | Normal  | Delete selected items | :bug: |  
@@ -10,30 +21,31 @@ The table is sorted lexicographically by action keys.
 | DEL           | Linking | Cancel linking | :bug:  |  
 | ESC           | Normal  | Select none | |  
 | ESC           | Linking | Cancel linking | :+1: |  
-| F1            | Normal  | Open selected node’s help  | |
+| F1            | Normal  | :smiling_imp: Open selected node’s help  | |
 | F2            | Normal  | Focus & select all text of selected node’s label field  | |
-| F11           | Normal  | Toggle fullscreen |
-| SPACE         | Normal  | Open node search dialog | | 
-| Ctrl+PgDn     | Normal  | (desktop only) Swith to next tab | |
-| Ctrl+PgUp     | Normal  | (desktop only) Swith to previous tab | |
-| Ctrl+Shift+=  | Normal  | Zoom in | :+1: |
-| Ctrl+-        | Normal  | Zoom out | :+1: |
-| Ctrl+0        | Normal  | Zoom to actual size | :+1: |
-| Alt+1,2,…,9   | Normal  | (desktop only) Open n-th tab | |
-| Ctrl+A        | Normal  | Select all ||  
-| Ctrl+C        | Normal  | Copy a selection to the clipboard | |  
+| F11           | Normal  | :pushpin: Toggle fullscreen | :+1: |
+| SPACE         | Normal  | :smiling_imp: Open node search dialog | | 
+| Ctrl+PgDn     | Normal  | :desktop_computer: Swith to next tab | |
+| Ctrl+PgUp     | Normal  | :desktop_computer: Swith to previous tab | |
+| Ctrl+Shift+=  | Normal  | :pushpin: Zoom in | :+1: |
+| Ctrl+-        | Normal  | :pushpin: Zoom out | :+1: |
+| Ctrl+0        | Normal  | :pushpin: Zoom to actual size | :+1: |
+| Alt+1,2,…,9   | Normal  | :desktop_computer: Open n-th tab | |
+| Ctrl+A        | Normal  | :smiling_imp: Select all ||  
+| Ctrl+C        | Normal  | :smiling_imp: Copy a selection to the clipboard | |  
 | H             | Normal  | Open selected node’s help  | |
 | Ctrl+H        | Normal  | Toggle react dev tools **(hide deeper?)**  | :+1: |
+| Ctrl+I        |         | :pushpin: View page source | :+1: |
 | Ctrl+Shift+I  | Normal  | Toggle developer tools | :+1: |  
-| Ctrl+L        |         | Reserved by browser’s set URL | :+1: |  
+| Ctrl+L        |         | :pushpin: Focus URL bar | :+1: |  
 | N             | Normal  | Repeat node insertion  | |
-| Ctrl+N        | Normal  | New patch | :+1: |  
-| Ctrl+P        | Normal  | Open current patch in a print-friendly representation | |  
+| Ctrl+N        | Normal  | :desktop_computer: New patch | :+1: |  
+| Ctrl+P        | Normal  | :smiling_imp: Open current patch in a print-friendly representation | |  
 | Ctrl+R        | Normal  | :ghost: Reload app contents | :+1: |  
-| Ctrl+S        | Normal  | Save current patch ||  
+| Ctrl+S        | Normal  | :smiling_imp: Save current patch ||  
 | Ctrl+Shift+S  | Normal  | Save all (aka Save project) ||  
 | Ctrl+V        | Normal  | Paste | |  
-| Ctrl+W        | Normal  | (desktop only) Close current tab | |  
+| Ctrl+W        | Normal  | :desktop_computer: Close current tab | |  
 | Ctrl+X        | Normal  | Cut a selection to the clipboard | |  
 | Ctrl+Y        | Normal  | Redo    | :+1: |  
 | Ctrl+Z        | Normal  | Undo    | :+1: |  
