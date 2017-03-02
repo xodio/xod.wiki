@@ -27,12 +27,16 @@ The table is sorted lexicographically by action keys.
 | SPACE         | Normal  | :smiling_imp: Open node search dialog | | 
 | Ctrl+PgDn     | Normal  | :desktop_computer: Swith to next tab | |
 | Ctrl+PgUp     | Normal  | :desktop_computer: Swith to previous tab | |
-| Ctrl+Shift+=  | Normal  | :pushpin: Zoom in | :+1: |
-| Ctrl+-        | Normal  | :pushpin: Zoom out | :+1: |
-| Ctrl+0        | Normal  | :pushpin: Zoom to actual size | :+1: |
-| Alt+1,2,…,9   | Normal  | :desktop_computer: Open n-th tab | |
+| Ctrl+Shift+=  |         | :pushpin: Zoom in | :+1: |
+| Ctrl+-        |         | :pushpin: Zoom out | :+1: |
+| Ctrl+0        |         | :pushpin: Zoom to actual size | :+1: |
+| Ctrl+[        |         | :pushpin: Navigate back through tabs | |
+| Ctrl+]        |         | :pushpin: Navigate forward through tabs | |
+| Ctrl+1,2,…,8  | Normal  | :desktop_computer: Open n-th tab | |
+| Alt+1,2,…,8   | Normal  | :desktop_computer: Open n-th tab | |
 | Ctrl+A        | Normal  | :smiling_imp: Select all ||  
 | Ctrl+C        | Normal  | :smiling_imp: Copy a selection to the clipboard | |  
+| Ctrl+E        |         | :pushpin: Search in URL bar  | :+1: |
 | H             | Normal  | Open selected node’s help  | |
 | Ctrl+H        | Normal  | Toggle react dev tools **(hide deeper?)**  | :+1: |
 | Ctrl+I        |         | :pushpin: View page source | :+1: |
@@ -44,6 +48,7 @@ The table is sorted lexicographically by action keys.
 | Ctrl+R        | Normal  | :ghost: Reload app contents | :+1: |  
 | Ctrl+S        | Normal  | :smiling_imp: Save current patch ||  
 | Ctrl+Shift+S  | Normal  | Save all (aka Save project) ||  
+| Ctrl+Shift+T  | Normal  | :desktop_computer: Unclose tab ||  
 | Ctrl+V        | Normal  | Paste | |  
 | Ctrl+W        | Normal  | :desktop_computer: Close current tab | |  
 | Ctrl+X        | Normal  | Cut a selection to the clipboard | |  
