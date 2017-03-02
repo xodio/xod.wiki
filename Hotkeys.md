@@ -39,6 +39,8 @@ The table is sorted lexicographically by action keys.
 | Ctrl+E        |         | :pushpin: Search in URL bar  | :+1: |
 | H             | Normal  | Open selected node’s help  | |
 | Ctrl+H        | Normal  | Toggle react dev tools **(hide deeper?)**  | :+1: |
+| I             | Normal  | Insert input terminal node | |
+| O             | Normal  | Insert output terminal node | |
 | Ctrl+Shift+I  | Normal  | Toggle developer tools | :+1: |  
 | Ctrl+L        |         | :pushpin: Focus URL bar | :+1: |  
 | N             | Normal  | Repeat node insertion  | |
