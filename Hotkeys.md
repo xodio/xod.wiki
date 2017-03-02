@@ -22,7 +22,7 @@ The table is sorted lexicographically by action keys.
 | H             | Normal  | Open selected node’s help  | |
 | Ctrl+H        | Normal  | Toggle react dev tools **(hide deeper?)**  | :+1: |
 | Ctrl+Shift+I  | Normal  | Toggle developer tools | :+1: |  
-| Ctrl+N        |         | Reserved by browser’s set URL | :+1: |  
+| Ctrl+L        |         | Reserved by browser’s set URL | :+1: |  
 | N             | Normal  | Repeat node insertion  | |
 | Ctrl+N        | Normal  | New patch | :+1: |  
 | Ctrl+P        | Normal  | Open current patch in a print-friendly representation | |  
