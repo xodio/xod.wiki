@@ -17,6 +17,7 @@ The table is sorted lexicographically by action keys.
 | Ctrl+Shift+=  | Normal  | Zoom in | :+1: |
 | Ctrl+-        | Normal  | Zoom out | :+1: |
 | Ctrl+0        | Normal  | Zoom to actual size | :+1: |
+| Alt+1,2,…,9   | Normal  | (desktop only) Open n-th tab | |
 | Ctrl+A        | Normal  | Select all ||  
 | Ctrl+C        | Normal  | Copy a selection to the clipboard | |  
 | H             | Normal  | Open selected node’s help  | |
