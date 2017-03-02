@@ -40,11 +40,11 @@ The table is sorted lexicographically by action keys.
 | H             | Normal  | Open selected node’s help  | |
 | Ctrl+H        | Normal  | Toggle react dev tools **(hide deeper?)**  | :+1: |
 | I             | Normal  | Insert input terminal node | |
-| O             | Normal  | Insert output terminal node | |
 | Ctrl+Shift+I  | Normal  | Toggle developer tools | :+1: |  
 | Ctrl+L        |         | :pushpin: Focus URL bar | :+1: |  
 | N             | Normal  | Repeat node insertion  | |
 | Ctrl+N        | Normal  | :desktop_computer: New patch | :+1: |  
+| O             | Normal  | Insert output terminal node | |
 | Ctrl+P        | Normal  | :smiling_imp: Open current patch in a print-friendly representation | |  
 | Ctrl+R        | Normal  | :ghost: Reload app contents | :+1: |  
 | Ctrl+S        | Normal  | :smiling_imp: Save current patch ||  
