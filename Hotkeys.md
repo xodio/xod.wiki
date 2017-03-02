@@ -39,7 +39,6 @@ The table is sorted lexicographically by action keys.
 | Ctrl+E        |         | :pushpin: Search in URL bar  | :+1: |
 | H             | Normal  | Open selected node’s help  | |
 | Ctrl+H        | Normal  | Toggle react dev tools **(hide deeper?)**  | :+1: |
-| Ctrl+I        |         | :pushpin: View page source | :+1: |
 | Ctrl+Shift+I  | Normal  | Toggle developer tools | :+1: |  
 | Ctrl+L        |         | :pushpin: Focus URL bar | :+1: |  
 | N             | Normal  | Repeat node insertion  | |
@@ -48,7 +47,8 @@ The table is sorted lexicographically by action keys.
 | Ctrl+R        | Normal  | :ghost: Reload app contents | :+1: |  
 | Ctrl+S        | Normal  | :smiling_imp: Save current patch ||  
 | Ctrl+Shift+S  | Normal  | Save all (aka Save project) ||  
-| Ctrl+Shift+T  | Normal  | :desktop_computer: Unclose tab ||  
+| Ctrl+Shift+T  | Normal  | :desktop_computer: Unclose tab ||
+| Ctrl+U        |         | :pushpin: View page source | :+1: |
 | Ctrl+V        | Normal  | Paste | |  
 | Ctrl+W        | Normal  | :desktop_computer: Close current tab | |  
 | Ctrl+X        | Normal  | Cut a selection to the clipboard | |  
