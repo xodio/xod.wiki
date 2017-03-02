@@ -14,6 +14,8 @@ The table is sorted lexicographically by action keys.
 | F2            | Normal  | Focus & select all text of selected node’s label field  | |
 | F11           | Normal  | Toggle fullscreen |
 | SPACE         | Normal  | Open node search dialog | | 
+| Ctrl+PgDn     | Normal  | (desktop only) Swith to next tab | |
+| Ctrl+PgUp     | Normal  | (desktop only) Swith to previous tab | |
 | Ctrl+Shift+=  | Normal  | Zoom in | :+1: |
 | Ctrl+-        | Normal  | Zoom out | :+1: |
 | Ctrl+0        | Normal  | Zoom to actual size | :+1: |
@@ -31,6 +33,7 @@ The table is sorted lexicographically by action keys.
 | Ctrl+S        | Normal  | Save current patch ||  
 | Ctrl+Shift+S  | Normal  | Save all (aka Save project) ||  
 | Ctrl+V        | Normal  | Paste | |  
+| Ctrl+W        | Normal  | (desktop only) Close current tab | |  
 | Ctrl+X        | Normal  | Cut a selection to the clipboard | |  
 | Ctrl+Y        | Normal  | Redo    | :+1: |  
 | Ctrl+Z        | Normal  | Undo    | :+1: |  
