@@ -22,6 +22,8 @@ export namespace v2 {
 
   export type DataValue = boolean | number | string;
 
+  export type ProjectName = string;
+
   export type Description = string;
 
   export type Label = string;
@@ -80,6 +82,7 @@ export namespace v2 {
 
   export type ProjectMeta = {
     authors: Author[]
+    name: ProjectName
     description: Description
     license: License
   };
