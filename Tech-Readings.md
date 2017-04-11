@@ -16,6 +16,9 @@
 - [Embrio](http://embrio.io/)
 - [Audulus](http://audulus.com/)
 
+## Hardware features
+- [Iskra JS pin map](https://docs.google.com/spreadsheets/d/1DNLTLh-uzwRqrhKNMitJ-cup-ByM0UcP1BCekYJJ1io/edit)
+
 ## Software Licensing
 
 - ["Is it OK to take program code under the ______ license, add our own functionality, and then ______?"](https://kkovacs.eu/businessmens-guide-to-open-source-licenses)
