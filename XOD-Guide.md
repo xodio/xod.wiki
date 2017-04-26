@@ -100,7 +100,6 @@ export namespace v2 {
       impls: {
         [platform: /*Platform*/string]: Source
       }
-      label: Label
       links: {
         [linkId: /*LinkId*/string]: Link
       }
@@ -111,6 +110,8 @@ export namespace v2 {
       pins: {
         [pinKey: /*PinKey*/string]: Pin
       }
+      longDescription: string
+      description: string
     };
   }
 
@@ -121,14 +122,18 @@ export namespace v2 {
 
     export type Patch =
       TerminalPatch |
-      PatchMetaFile & PatchDefinitionFile |
-      PatchMetaFile & PatchImplementationFile |
-      PatchMetaFile & PatchDefinitionFile & PatchImplementationFile;
+      PatchMetaFile & PatchLongDescriptionFile? & PatchDefinitionFile |
+      PatchMetaFile & PatchLongDescriptionFile? & PatchImplementationFile |
+      PatchMetaFile & PatchLongDescriptionFile? & PatchDefinitionFile & PatchImplementationFile;
 
     export type TerminalPatch = PatchMetaFile;
 
     export type ProjectMetaFile = {
       'project.xod': ProjectMeta
+    };
+
+    export type PatchLongDescriptionFile = {
+      'README.md': string
     };
 
     export type PatchDefinitionFile = {
