@@ -205,5 +205,8 @@ See `v2.ir`.
 - (10) `v2.fs.ProjectMetaFile` file
 
 ### {IR → FS} transformation
+see https://github.com/xodio/xod/blob/master/packages/xod-fs/src/unpack.js
 
 ### {FS → IR} transformation
+see https://github.com/xodio/xod/blob/master/packages/xod-fs/src/pack.js
+
