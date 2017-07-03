@@ -7,11 +7,3 @@ XOD is a visual language with a smooth learning curve that lowers barrier to ent
 XOD is low level enough to implement any algorithm with XOD itself and effective enough to be executed on popular consumer controller boards.
 
 XOD facilitates reuse and sharing. It tries not to leave a place for holy wars about style and conventions.
-
-## Wiki Map
-
-- [XOD staging](http://xod.show/)
-- [Documentation](http://xod.show/docs/)
-- [`xod-project` documentation](http://xod.show/docs/dev/xod-project/)
-- [Web IDE](http://xod.show/ide/)
-- [Glossary](http://xod.show/program-structure/)
