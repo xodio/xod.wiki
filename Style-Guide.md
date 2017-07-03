@@ -18,18 +18,18 @@ Classes are hard to extend and combine. They provide an implicit `this` object a
 
 ### Use immutable state
 
-Don’t mutate objects. To perform an update make a copy, change that copy, and return back the changed copy as a result. Ramda provides many functions to do it easily.
+Don’t mutate objects. To perform an update make a copy, change that copy, and return the altered copy as a result. Ramda provides many functions to do it easily.
 
 ### Minimize side effects
 
-Side effects are viral. If a function has some side effect like FS or network access, and another function is composed with it, that new function would have side effects too. If it would get out of control the whole code base will be dirty, and loose all benefits of FP.
+Side effects are viral. If a function has some side effect like FS or network access, and another function is composed with it, that new function would have side effects too. If it would get out of control the whole code base will be dirty and lose all benefits of FP.
 
 So the rule is:
 
 - Have as few impure functions as you can
 - Let other functions to take their results or themselves as argument
 
-For example if you have some settings stored in a file instead of
+For example, if you have some settings stored in a file instead of
 
 ```hs
 loadSettings :: () -> Settings
@@ -51,7 +51,41 @@ upload :: String -> String -> ()
 
 Don’t use very generic `get` and `set` as verbs for impure function names. Make an emphasis with verbs like `load`, `send`.
 
-### Use `Maybe`s and `Either`s
-### Don’t catch exceptions
-### Don’t use complex monads just because
-### Don’t be point-free to be pointless
+### Use `Maybe`s and `Either`s where relevant
+
+If a function could fail and it could be expected, return `Maybe.Nothing` rather that `null`, return `Either.Left` rather than throwing an exception.
+
+Do not use monads where fails are only possible due to a bug in the program.
+
+If both usage patterns are possible provide alternative implementations:
+
+```hs
+getNodeById :: Patch -> NodeId -> Maybe Node
+getNodeByIdUnsafe :: Patch -> NodeId -> Node   -- exception could be thrown
+```
+
+Use monadic features responsibly, get out of the monadic land as fast as you can. Monads are hard to follow, but nulls and exceptions are even worse.
+
+### Do not catch exceptions
+
+Use exceptions only to tell about a bug in the program. Catch them at the outer scope just to format properly before showing to a user or stderr. Prefer `Maybe`, `Either`, `Promise.reject` over `throw` to signalize about expected errors.
+
+### Do not use complex monads just because
+
+Think again if you plan to use `Reader`, `State`, or another complex monad. They do make sense in pure FP languages because of there no other way there, but in JS it may be a much better idea to create a little guarded impure function.
+
+### Do not be pointless point-free
+
+Do use point-free style if it helps to communicate better:
+
+```javascript
+foo.filter(x => x && x.bar && typeof x.bar.baz === 'string');
+// better:
+foo.filter(R.pathSatisfies(R.is(String), ['bar', 'baz']));
+// maybe yet better (if reuse makes sense)
+const isBarBazString = R.pathSatisfies(R.is(String), ['bar', 'baz']); // reusable
+const filterBarBazs = R.filter(isBarBazString); // reusable
+filterBarBazs(foo);
+```
+
+Don’t use point-free if it makes thigs less readable.
