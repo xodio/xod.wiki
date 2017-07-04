@@ -88,4 +88,4 @@ const filterBarBazs = R.filter(isBarBazString); // reusable
 filterBarBazs(foo);
 ```
 
-Don’t use point-free if it makes thigs less readable.
+Don’t use point-free if it makes things less readable.
