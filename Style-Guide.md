@@ -89,3 +89,40 @@ filterBarBazs(foo);
 ```
 
 Don’t use point-free if it makes things less readable.
+
+## Naming conventions
+
+### Clear naming
+
+For functions use names that clearly inform what the function does.
+Begin with the action verb and end with the subject.		
+For example, `createLink`, `rebasePatch`, `getPinType`, `assocNode`.		
+
+### Abbreviate wisely
+
+If an abbreviation is well known and ubiquitous (or going to be)
+in the project, use it (`assoc`, `dissoc`, `config`, `pkg`).
+Otherwise, if it’s all about few cases, use full names.
+
+### Getters and setters for primitive properties
+
+For attribute access functions use names like `getSomeoneSomething` or `setSomeoneSomething`.		
+For example, `getNodeLabel` and `setNodeLabel`.		
+   
+### Getters for lists
+
+Use verb `list`, e.g. `listContainerWidgets`.
+
+When it’s obvious who is the parent of the entity, use name of the
+entity only: `listWidgets`, `listPatches`, `listNodes`.
+
+### Filtering and grouping
+
+If a getter has any filtering or grouping rule it ends with this rule.		
+Begin rule with prepositions like `by`, `with`, `without`.		
+For example, `getPatchByPath`, `listPatchWithNodes`.		
+
+### Predicates
+
+If function checks something and returns boolean, it should look like a question.
+For example, `isValidIdentifier`, `hasPins`, `doesFooExist`.
