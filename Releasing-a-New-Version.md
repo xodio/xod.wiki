@@ -56,3 +56,16 @@ For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod
 ### Update the docs
 
 - Update the production cluster image (TODO: what’s the command?)
+
+### Create a new release on GitHub
+
+- Use plain 0.42.0 as the release title (no leading v)
+- Point the release to the tag `v0.42.0` @ `master`
+- Copy the relevant section of changelog to the release description
+
+## Announce
+
+- Create new topic on the forum
+- Announce on Twitter
+- Announce on Facebook
+- Announce via e-mail
