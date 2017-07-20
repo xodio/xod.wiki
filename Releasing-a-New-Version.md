@@ -47,15 +47,6 @@ This would start building new distros on CI servers.
 
 For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod`
 
-### Point `kubectl` to production cluster
-
-```
-$ kubectl config current-context
-gke_xodio-...
-
-$ kubectl config use-context gke_xodio-...production
-```
-
 ### Update browser-based IDE
 
 - Merge the PR of `release-0.42.0` to `master`
@@ -65,10 +56,10 @@ $ kubectl config use-context gke_xodio-...production
   $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/ide/tags/'  | jq '."results"[]["name"]' | tr -d '"'
   ```  
 
-- Update the production cluster image:
+- Update the production cluster image (`XOD_PRODUCTION_CONTEXT` is configured when devops permissions are granted):
 
-    ```
-    $ kubectl set image deployment/ide -n=site ide=xodio/ide:0.42.0
+    ```bash
+    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/ide -n=site ide=xodio/ide:0.42.0
     ```
 
 ### Update the docs
@@ -81,8 +72,8 @@ $ kubectl config use-context gke_xodio-...production
 
 - Update the production cluster image (note versioning differs):
 
-    ```
-    $ kubectl set image deployment/site -n=site site=xodio/site-production:1.2.3-abcdef0
+    ```bash
+    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site=xodio/site-production:1.2.3-abcdef0
     ```
 
 ### Create a new release on GitHub
