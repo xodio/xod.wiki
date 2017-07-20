@@ -85,6 +85,7 @@ For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod
 ## Announce
 
 - Create new topic on the forum
+- Mention the release in relevant open threads
 - Announce on Twitter
 - Announce on Facebook
 - Announce via e-mail
