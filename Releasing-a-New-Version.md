@@ -28,28 +28,36 @@ Change versions in `workspace/lib/xod/*/project.xod` if a library changed since 
 
 Given the version of upcoming release is `0.42.0`
 ```
-$ git co -b release-0.42.0
-$ git tag v0.42.0  # note leading 'v'
+$ git checkout -b release-0.42.0
 $ git commit
+$ git tag v0.42.0  # note leading 'v'
 ```
 
 ## Publish
 
 ### Build and upload distros
 
-```
-$ git push origin release-0.42.0 --tags
-```
+- Push the release branch and the tag to the origin. This would start building new distros on CI servers.
+  ```
+  $ git push origin release-0.42.0 v0.42.0
+  ```
+  
+- Open a PR of `release-0.42.0` to `master`
+- Merge the PR. This would start building new docker images on CI servers.
 
-This would start building new distros on CI servers.
 
 ### Update XOD libraries
 
-For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod`
+For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod`:
+
+```bash
+$ xodc publish --orgname=xod ./workspace/lib/xod/core
+$ xodc publish --orgname=xod ./workspace/lib/xod/common-hardware
+# ...
+```
 
 ### Update browser-based IDE
 
-- Merge the PR of `release-0.42.0` to `master`
 - Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/ide/tags/) or on command line:
 
   ```bash
