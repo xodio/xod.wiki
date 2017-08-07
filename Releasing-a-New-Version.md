@@ -48,7 +48,7 @@ $ git tag v${XOD_NEW_VERSION}
 
 - Push the release branch and the tag to the origin. This would start building new distros on CI servers.
   ```
-  $ git push origin release-0.42.0 v0.42.0
+  $ git push origin release-${XOD_NEW_VERSION} v${XOD_NEW_VERSION}
   ```
   
 - Open a PR of `release-0.42.0` to `master`
@@ -76,7 +76,7 @@ $ xodc publish --orgname=xod ./workspace/lib/xod/common-hardware
 - Update the production cluster image (`XOD_PRODUCTION_CONTEXT` is configured when devops permissions are granted):
 
     ```bash
-    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/ide -n=site ide=xodio/ide:0.42.0
+    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/ide -n=site ide=xodio/ide:${XOD_NEW_VERSION}
     ```
 
 ### Update the docs
