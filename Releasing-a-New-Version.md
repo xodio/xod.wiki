@@ -10,70 +10,76 @@ Make a PR with updated changelog to perform review.
 
 ### Prepare new version environment
 
-* Set env var to be used later in the process (given the version to release is 0.42.0):
+- [ ] Set env var to be used later in the process (given the version to release is 0.42.0):
+
   ```bash
   $ export XOD_NEW_VERSION=0.42.0
   ```
-* Create a release branch:
+- [ ] Create a release branch:
+
   ```bash
   $ git checkout -b release-${XOD_NEW_VERSION:?}
   ```
 
 ### Bump packages
 
-```bash
-$ lerna publish --skip-git --skip-npm --cd-version minor
-```
+- [ ] Update versions in various `package.json`s
 
-Use `--cd-version patch` if it is a hotfix release.
+  ```bash
+  $ lerna publish --skip-git --skip-npm --cd-version minor
+  ```
+  (use `--cd-version patch` if it is a hotfix release)
 
 ### Update changelog
 
-Replace `## Not yet released` title with new version number and today date.
+- [ ] Replace `## Not yet released` title with new version number and today date.
 
 ### Update libraries
 
-Change versions in `workspace/lib/xod/*/project.xod` if a library changed since the last release.
+- [ ] Change versions in `workspace/lib/xod/*/project.xod` if a library changed since the last release.
 
 ### Commit and tag
 
-```
-$ git commit --all --message "chore(infra): release $XOD_NEW_VERSION"
-$ git tag v${XOD_NEW_VERSION}
-```
+- [ ] Complete the local part of the process
+
+  ```bash
+  $ git commit --all --message "chore(infra): release $XOD_NEW_VERSION"
+  $ git tag v${XOD_NEW_VERSION}
+  ```
 
 ## Publish
 
 ### Build and upload distros
 
-- Push the release branch and the tag to the origin. This would start building new distros on CI servers.
+- [ ] Push the release branch and the tag to the origin. This would start building new distros on CI servers.
+
   ```
   $ git push origin release-${XOD_NEW_VERSION} v${XOD_NEW_VERSION}
   ```
   
-- Open a PR of `release-0.42.0` to `master`
-- Merge the PR. This would start building new docker images on CI servers.
+- [ ] Open a PR of `release-0.42.0` to `master`
+- [ ] Merge the PR. This would start building new docker images on CI servers.
 
 
 ### Update XOD libraries
 
-For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod`:
-
-```bash
-$ xodc publish --orgname=xod ./workspace/lib/xod/core
-$ xodc publish --orgname=xod ./workspace/lib/xod/common-hardware
-# ...
-```
+- [ ] For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod`:
+  
+  ```bash
+  $ xodc publish --orgname=xod ./workspace/lib/xod/core
+  $ xodc publish --orgname=xod ./workspace/lib/xod/common-hardware
+  # ...
+  ```
 
 ### Update browser-based IDE
 
-- Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/ide/tags/) or on command line:
+- [ ] Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/ide/tags/) or on command line:
 
   ```bash
   $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/ide/tags/'  | jq '."results"[]["name"]' | tr -d '"'
   ```  
 
-- Update the production cluster image (`XOD_PRODUCTION_CONTEXT` is configured when devops permissions are granted):
+- [ ] Update the production cluster image (`XOD_PRODUCTION_CONTEXT` is configured when devops permissions are granted):
 
     ```bash
     $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/ide -n=site ide=xodio/ide:${XOD_NEW_VERSION}
@@ -81,13 +87,13 @@ $ xodc publish --orgname=xod ./workspace/lib/xod/common-hardware
 
 ### Update the docs
 
-- Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/site-production/tags/) or on command line:
+- [ ] Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/site-production/tags/) or on command line:
 
     ```bash
     $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/site-production/tags/'  | jq '."results"[]["name"]' | tr -d '"'
     ```  
 
-- Update the production cluster image (note versioning differs):
+- [ ] Update the production cluster image (note versioning differs):
 
     ```bash
     $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site=xodio/site-production:1.2.3-abcdef0
@@ -95,14 +101,14 @@ $ xodc publish --orgname=xod ./workspace/lib/xod/common-hardware
 
 ### Create a new release on GitHub
 
-- Use plain 0.42.0 as the release title (no leading v)
-- Point the release to the tag `v0.42.0` @ `master`
-- Copy the relevant section of changelog to the release description
+- [ ] Use plain 0.42.0 as the release title (no leading v)
+- [ ] Point the release to the tag `v0.42.0` @ `master`
+- [ ] Copy the relevant section of changelog to the release description
 
 ## Announce
 
-- Create new topic on the forum
-- Mention the release in relevant open threads
-- Announce on Twitter
-- Announce on Facebook
-- Announce via e-mail
+- [ ] Create new topic on the forum
+- [ ] Mention the release in relevant open threads
+- [ ] Announce on Twitter
+- [ ] Announce on Facebook
+- [ ] Announce via e-mail
