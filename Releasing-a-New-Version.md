@@ -8,6 +8,17 @@ Make a PR with updated changelog to perform review.
 
 ## Bump version
 
+### Prepare new version environment
+
+* Set env var to be used later in the process (given the version to release is 0.42.0):
+  ```bash
+  $ export XOD_NEW_VERSION=0.42.0
+  ```
+* Create a release branch:
+  ```bash
+  $ git checkout -b release-${XOD_NEW_VERSION:?}
+  ```
+
 ### Bump packages
 
 ```bash
@@ -26,11 +37,9 @@ Change versions in `workspace/lib/xod/*/project.xod` if a library changed since 
 
 ### Commit and tag
 
-Given the version of upcoming release is `0.42.0`
 ```
-$ git checkout -b release-0.42.0
-$ git commit
-$ git tag v0.42.0  # note leading 'v'
+$ git commit --all --message "chore(infra): release $XOD_NEW_VERSION"
+$ git tag v${XOD_NEW_VERSION}
 ```
 
 ## Publish
