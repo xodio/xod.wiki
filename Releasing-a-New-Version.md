@@ -76,13 +76,13 @@ Make a PR with updated changelog to perform review.
 - [ ] Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/ide/tags/) or on command line:
 
   ```bash
-  $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/ide/tags/'  | jq '."results"[]["name"]' | tr -d '"'
+  $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/site-ide/tags/'  | jq '."results"[]["name"]' | tr -d '"'
   ```  
 
 - [ ] Update the production cluster image (`XOD_PRODUCTION_CONTEXT` is configured when devops permissions are granted):
 
     ```bash
-    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/ide -n=site ide=xodio/ide:${XOD_NEW_VERSION}-1
+    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-ide=xodio/site-ide:v0.42.0-1
     ```
 
 ### Update the docs
@@ -90,13 +90,13 @@ Make a PR with updated changelog to perform review.
 - [ ] Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/site-production/tags/) or on command line:
 
     ```bash
-    $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/site-production/tags/'  | jq '."results"[]["name"]' | tr -d '"'
+    $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/site-docs/tags/'  | jq '."results"[]["name"]' | tr -d '"'
     ```  
 
-- [ ] Update the production cluster image (note versioning differs):
+- [ ] Update the production cluster image:
 
     ```bash
-    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site=xodio/site-production:1.2.3-abcdef0
+    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site=xodio/site-docs:v.0.42.0-1
     ```
 
 ### Create a new release on GitHub
