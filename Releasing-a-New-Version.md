@@ -82,7 +82,7 @@ Make a PR with updated changelog to perform review.
 - [ ] Update the production cluster image (`XOD_PRODUCTION_CONTEXT` is configured when devops permissions are granted):
 
     ```bash
-    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-ide=xodio/site-ide:v0.42.0-1
+    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-ide=xodio/site-ide:0.42.0-1
     ```
 
 ### Update the docs
@@ -96,7 +96,7 @@ Make a PR with updated changelog to perform review.
 - [ ] Update the production cluster image:
 
     ```bash
-    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-docs=xodio/site-docs:v.0.42.0-1
+    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-docs=xodio/site-docs:0.42.0-1
     ```
 
 ### Create a new release on GitHub
