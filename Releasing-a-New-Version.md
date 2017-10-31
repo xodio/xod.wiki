@@ -36,7 +36,7 @@ Make a PR with updated changelog to perform review.
 
 ### Update libraries
 
-- [ ] Change versions in `workspace/lib/xod/*/project.xod` if a library changed since the last release.
+- [ ] Change versions in `workspace/__lib__/xod/*/project.xod` if a library changed since the last release.
 
 ### Commit and tag
 
@@ -63,11 +63,11 @@ Make a PR with updated changelog to perform review.
 
 ### Update XOD libraries
 
-- [ ] For each updated library in `./workspace/lib/xod` do `xodc publish --orgname=xod`:
+- [ ] For each updated library in `./workspace/__lib__/xod` do `xodc publish --orgname=xod`:
   
   ```bash
-  $ xodc publish --orgname=xod ./workspace/lib/xod/core
-  $ xodc publish --orgname=xod ./workspace/lib/xod/common-hardware
+  $ xodc publish --orgname=xod ./workspace/__lib__/xod/core
+  $ xodc publish --orgname=xod ./workspace/__lib__/xod/common-hardware
   # ...
   ```
 
