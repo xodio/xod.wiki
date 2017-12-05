@@ -2,6 +2,8 @@
 
 [All images in PSD](images/ui/color-code/psd.zip)
 
+“Right-click → Open image in new tab” on an image below to open it full-size.
+
 ### Basic colors
 
 [[images/ui/color-code/01-basic-colors.png]]
@@ -12,6 +14,6 @@
 
 ### Mindmap
 
-Stars of the same color point to the same UI element color. Colors of stars themselves means nothing.
+Stars of the same color point to the same UI element color. Colors of stars themselves mean nothing.
 
 [[images/ui/color-code/03-mindmap.png]]
