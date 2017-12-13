@@ -51,13 +51,21 @@ Make a PR with updated changelog to perform review.
 
 ### Build and upload distros
 
-- [ ] Push the release branch and the tag to the origin. This would start building new distros on CI servers.
+- [ ] Push the release branch to the origin
 
   ```
-  $ git push origin release-${XOD_NEW_VERSION} v${XOD_NEW_VERSION}
+  $ git push origin release-${XOD_NEW_VERSION}
+  ```
+
+- [ ] Open a PR of `release-0.42.0` to `master`
+- [ ] Wait for review approvals and CI verification (make the PR green)
+
+- [ ] Push the tag to the origin. This would start building new distros on CI servers.
+
+  ```
+  $ git push origin v${XOD_NEW_VERSION}
   ```
   
-- [ ] Open a PR of `release-0.42.0` to `master`
 - [ ] Merge the PR. This would start building new docker images on CI servers.
 
 
