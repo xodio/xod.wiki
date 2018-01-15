@@ -33,6 +33,7 @@
 
 - [ ] Debug `watch` counterparts (knobs? handles?)
 - [ ] Interactive desk / consoles
+- [ ] Parasytic Internet access
 
 ## Libraries
 
