@@ -79,6 +79,8 @@ Make a PR with updated changelog to perform review.
   # ...
   ```
 
+- [ ] If new bundled libraries were added(in `packages/xod-client-electron/arduino-libraries`), make sure they are available in the cloud compilation service as well.
+
 ### Update browser-based IDE
 
 - [ ] Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/ide/tags/) or on command line:
