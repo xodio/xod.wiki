@@ -79,7 +79,7 @@ Make a PR with updated changelog to perform review.
   # ...
   ```
 
-- [ ] If new bundled libraries were added(in `packages/xod-client-electron/arduino-libraries`), make sure they are available in the cloud compilation service as well.
+- [ ] If new bundled Arduino libraries were added(in `packages/xod-client-electron/arduino-libraries`), make sure they are available in the cloud compilation service as well.
 
 ### Update browser-based IDE
 
