@@ -38,6 +38,10 @@ Make a PR with updated changelog to perform review.
 
 - [ ] Bump all library versions in `workspace/__lib__/xod/*/project.xod` to match `XOD_NEW_VERSION`.
 
+  ```bash
+  $ ./tools/bump-workspace-lib-versions.sh
+  ```
+
 ### Commit and tag
 
 - [ ] Complete the local part of the process
