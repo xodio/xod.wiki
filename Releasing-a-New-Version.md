@@ -36,7 +36,7 @@ Make a PR with updated changelog to perform review.
 
 ### Update libraries
 
-- [ ] Change versions in `workspace/__lib__/xod/*/project.xod` if a library changed since the last release.
+- [ ] Bump all library versions in `workspace/__lib__/xod/*/project.xod` to match `XOD_NEW_VERSION`.
 
 ### Commit and tag
 
@@ -53,11 +53,19 @@ Make a PR with updated changelog to perform review.
 
 - [ ] Push the release branch to the origin
 
+
   ```
   $ git push origin release-${XOD_NEW_VERSION}
   ```
 
 - [ ] Open a PR of `release-0.42.0` to `master`
+  ```
+  Release 0.42.0
+  ```
+  ```
+  A formal PR, part of the [release procedure](https://github.com/xodio/xod/wiki/Releasing-a-New-Version).
+  ```
+
 - [ ] Wait for review approvals and CI verification (make the PR green)
 
 - [ ] Push the tag to the origin. This would start building new distros on CI servers.
@@ -71,7 +79,7 @@ Make a PR with updated changelog to perform review.
 
 ### Update XOD libraries
 
-- [ ] For each updated library in `./workspace/__lib__/xod` do `xodc publish --orgname=xod`:
+- [ ] For each library in `./workspace/__lib__/xod` do `xodc publish --orgname=xod`:
   
   ```bash
   $ xodc publish --orgname=xod ./workspace/__lib__/xod/core
