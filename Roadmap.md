@@ -13,13 +13,13 @@
 ## Language features
 
 - [x] Feedback loops
-- [ ] Generic types
+- [x] Generic types
 - [ ] User defined types
 - [ ] Built-in type “Byte”
 - [ ] Built-in type “Port”
 - [ ] Built-in type “Color”
 - [ ] List types
-- [ ] Reducable (list pin) nodes
+- [x] Variadic nodes
 - [ ] Parametric polymorphism
 - [ ] Control signals / control data type
 - [ ] Errors and error handling
@@ -31,7 +31,7 @@
 
 ## Interaction features
 
-- [ ] Debug `watch` counterparts (knobs? handles?)
+- [ ] Debug `watch` counterparts (tweaks)
 - [ ] Interactive desk / consoles
 - [ ] Parasytic Internet access
 
