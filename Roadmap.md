@@ -14,15 +14,15 @@
 
 - [x] Feedback loops
 - [x] Generic types
-- [ ] User defined types
-- [ ] Built-in type “Byte”
-- [ ] Built-in type “Port”
+- [x] User defined types
+- [x] Built-in type “Byte”
+- [x] Built-in type “Port”
 - [ ] Built-in type “Color”
 - [ ] List types
 - [x] Variadic nodes
 - [ ] Parametric polymorphism
 - [ ] Control signals / control data type
-- [ ] Errors and error handling
+- [ ] ~Errors and error handling~
 
 ## IDE features
 
