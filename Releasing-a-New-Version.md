@@ -91,6 +91,8 @@ Make a PR with updated changelog to perform review.
   # ...
   ```
 
+  (Check that all `xod*` libraries on https://xod.io/libs/ have the new version.)
+
 - [ ] If new bundled Arduino libraries were added(in `packages/xod-client-electron/arduino-libraries`), make sure they are available in the cloud compilation service as well.
 
 ### Update browser-based IDE
