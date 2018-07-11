@@ -129,6 +129,13 @@ Make a PR with updated changelog to perform review.
 - [ ] Point the release to the tag `v0.42.0` @ `master`
 - [ ] Copy the relevant section of changelog to the release description
 
+### Upkeep GitHub repo
+
+- [ ] Close the [milestone](https://github.com/xodio/xod/milestones)
+- [ ] Archive all cards on the [project board](https://github.com/xodio/xod/projects/1)
+- [ ] Create and protect a new maintenance branch `0.42.x`
+- [ ] Remove old maintenance branches
+
 ## Announce
 
 - [ ] Create new topic on the forum
