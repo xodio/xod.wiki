@@ -136,3 +136,5 @@ Make a PR with updated changelog to perform review.
 - [ ] Announce on Twitter
 - [ ] Announce on Facebook
 - [ ] Announce via e-mail
+- [ ] Announce on [arduino.cc forum](http://forum.arduino.cc/)
+- [ ] Announce on [reddit](https://www.reddit.com/r/arduino/)
