@@ -86,8 +86,10 @@ Make a PR with updated changelog to perform review.
 - [ ] For each library in `./workspace/__lib__/xod` do `xodc publish --orgname=xod`:
   
   ```bash
-  $ xodc publish --orgname=xod ./workspace/__lib__/xod/core
-  $ xodc publish --orgname=xod ./workspace/__lib__/xod/common-hardware
+  $ export XOD_USERNAME="your_xodio_username"
+  $ export XOD_PASSWORD="your_xodio_password"
+  $ ls -d ./workspace/__lib__/xod/* | xargs -I {} yarn xodc publish --orgname=xod {}
+  $ ls -d ./workspace/__lib__/xod-dev/* | xargs -I {} yarn xodc publish --orgname=xod-dev {}
   # ...
   ```
 
