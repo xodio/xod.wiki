@@ -26,7 +26,7 @@ Make a PR with updated changelog to perform review.
 - [ ] Update versions in various `package.json`s
 
   ```bash
-  $ lerna publish --skip-git --skip-npm --cd-version minor
+  $ npm run lerna -- publish --skip-git --skip-npm --cd-version minor
   ```
   (use `--cd-version patch` if it is a hotfix release)
 
