@@ -111,20 +111,6 @@ Make a PR with updated changelog to perform review.
     $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-ide=xodio/site-ide:${XOD_NEW_VERSION}
     ```
 
-### Update the docs
-
-- [ ] Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/site-production/tags/) or on command line:
-
-    ```bash
-    $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/site-docs/tags/'  | jq '."results"[]["name"]' | tr -d '"'
-    ```  
-
-- [ ] Update the production cluster image:
-
-    ```bash
-    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-docs=xodio/site-docs:${XOD_NEW_VERSION}
-    ```
-
 ### Create a new release on GitHub
 
 - [ ] Use plain 0.42.0 as the release title (no leading v)
