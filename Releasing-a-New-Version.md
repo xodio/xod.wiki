@@ -97,19 +97,13 @@ Make a PR with updated changelog to perform review.
 
 - [ ] If new bundled Arduino libraries were added(in `packages/xod-client-electron/arduino-libraries`), make sure they are available in the cloud compilation service as well.
 
+### Update xod-docs
+
+See private wiki.
+
 ### Update browser-based IDE
 
-- [ ] Wait for docker image build to complete. Watch for docker tags on the [web page](https://hub.docker.com/r/xodio/ide/tags/) or on command line:
-
-  ```bash
-  $ curl -s 'https://registry.hub.docker.com/v2/repositories/xodio/site-ide/tags/'  | jq '."results"[]["name"]' | tr -d '"'
-  ```  
-
-- [ ] Update the production cluster image (`XOD_PRODUCTION_CONTEXT` is configured when devops permissions are granted):
-
-    ```bash
-    $ kubectl --context ${XOD_PRODUCTION_CONTEXT:?} set image deployment/site -n=site site-ide=xodio/site-ide:${XOD_NEW_VERSION}
-    ```
+See private wiki.
 
 ### Create a new release on GitHub
 
