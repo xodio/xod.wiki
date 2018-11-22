@@ -12,12 +12,12 @@ Make a PR with updated changelog to perform review.
 
 - [ ] Set env var to be used later in the process (given the version to release is 0.42.0):
 
-  ```bash
+  ```console
   $ export XOD_NEW_VERSION=0.42.0
   ```
 - [ ] Create a release branch:
 
-  ```bash
+  ```console
   $ git checkout -b release-${XOD_NEW_VERSION:?}
   ```
 
@@ -25,7 +25,7 @@ Make a PR with updated changelog to perform review.
 
 - [ ] Update versions in various `package.json`s
 
-  ```bash
+  ```console
   $ npm run lerna -- publish --skip-git --skip-npm --cd-version minor
   ```
   (use `--cd-version patch` if it is a hotfix release)
@@ -38,7 +38,7 @@ Make a PR with updated changelog to perform review.
 
 - [ ] Bump all library versions in `workspace/__lib__/xod/*/project.xod` to match `XOD_NEW_VERSION`.
 
-  ```bash
+  ```console
   $ ./tools/bump-workspace-lib-versions.sh
   ```
 
@@ -46,7 +46,7 @@ Make a PR with updated changelog to perform review.
 
 - [ ] Complete the local part of the process
 
-  ```bash
+  ```console
   $ git commit --all --message "chore(infra): release $XOD_NEW_VERSION"
   $ git tag v${XOD_NEW_VERSION}
   ```
@@ -58,7 +58,7 @@ Make a PR with updated changelog to perform review.
 - [ ] Push the release branch to the origin
 
 
-  ```
+  ```console
   $ git push origin release-${XOD_NEW_VERSION}
   ```
 
@@ -74,7 +74,7 @@ Make a PR with updated changelog to perform review.
 
 - [ ] Push the tag to the origin. This would start building new distros on CI servers.
 
-  ```
+  ```console
   $ git push origin v${XOD_NEW_VERSION}
   ```
   
@@ -85,7 +85,7 @@ Make a PR with updated changelog to perform review.
 
 - [ ] For each library in `./workspace/__lib__/xod` do `xodc publish --orgname=xod`:
   
-  ```bash
+  ```console
   $ export XOD_USERNAME="your_xodio_username"
   $ export XOD_PASSWORD="your_xodio_password"
   $ ls -d ./workspace/__lib__/xod/* | xargs -I {} yarn xodc publish --orgname=xod {}
