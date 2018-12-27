@@ -13,12 +13,12 @@ Make a PR with updated changelog to perform review.
 - [ ] Set env var to be used later in the process (given the version to release is 0.42.0):
 
   ```console
-  $ export XOD_NEW_VERSION=0.42.0
+  export XOD_NEW_VERSION=0.42.0
   ```
 - [ ] Create a release branch:
 
   ```console
-  $ git checkout -b release-${XOD_NEW_VERSION:?}
+  git checkout -b release-${XOD_NEW_VERSION:?}
   ```
 
 ### Bump packages
@@ -26,7 +26,7 @@ Make a PR with updated changelog to perform review.
 - [ ] Update versions in various `package.json`s
 
   ```console
-  $ npm run lerna -- publish --skip-git --skip-npm --cd-version minor
+  npm run lerna -- publish --skip-git --skip-npm --cd-version minor
   ```
   (use `--cd-version patch` if it is a hotfix release)
 
@@ -39,7 +39,7 @@ Make a PR with updated changelog to perform review.
 - [ ] Bump all library versions in `workspace/__lib__/xod/*/project.xod` to match `XOD_NEW_VERSION`.
 
   ```console
-  $ ./tools/bump-workspace-lib-versions.sh
+  ./tools/bump-workspace-lib-versions.sh
   ```
 
 ### Commit and tag
@@ -47,8 +47,8 @@ Make a PR with updated changelog to perform review.
 - [ ] Complete the local part of the process
 
   ```console
-  $ git commit --all --message "chore(infra): release $XOD_NEW_VERSION"
-  $ git tag v${XOD_NEW_VERSION}
+  git commit --all --message "chore(infra): release $XOD_NEW_VERSION"
+  git tag v${XOD_NEW_VERSION}
   ```
 
 ## Publish
@@ -59,7 +59,7 @@ Make a PR with updated changelog to perform review.
 
 
   ```console
-  $ git push origin release-${XOD_NEW_VERSION}
+  git push origin release-${XOD_NEW_VERSION}
   ```
 
 - [ ] Open a PR of `release-0.42.0` to `master`
@@ -75,7 +75,7 @@ Make a PR with updated changelog to perform review.
 - [ ] Push the tag to the origin. This would start building new distros on CI servers.
 
   ```console
-  $ git push origin v${XOD_NEW_VERSION}
+  git push origin v${XOD_NEW_VERSION}
   ```
   
 - [ ] Merge the PR. This would start building new docker images on CI servers.
@@ -86,10 +86,10 @@ Make a PR with updated changelog to perform review.
 - [ ] For each library in `./workspace/__lib__/xod` do `xodc publish --orgname=xod`:
   
   ```console
-  $ export XOD_USERNAME="your_xodio_username"
-  $ export XOD_PASSWORD="your_xodio_password"
-  $ ls -d ./workspace/__lib__/xod/* | xargs -I {} yarn xodc publish --orgname=xod {}
-  $ ls -d ./workspace/__lib__/xod-dev/* | xargs -I {} yarn xodc publish --orgname=xod-dev {}
+  export XOD_USERNAME="your_xodio_username"
+  export XOD_PASSWORD="your_xodio_password"
+  ls -d ./workspace/__lib__/xod/* | xargs -I {} yarn xodc publish --on-behalf=xod {}
+  ls -d ./workspace/__lib__/xod-dev/* | xargs -I {} yarn xodc publish --on-behalf=xod-dev {}
   # ...
   ```
 
