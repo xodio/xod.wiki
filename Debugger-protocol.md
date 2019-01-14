@@ -11,6 +11,7 @@ Format: `+XOD:tNow:nodeId:value\r\n`
   | tNow |integer | time when value was sent (in milliseconds since program start) |
   | nodeId | integer | id of a watch node |
   | value | string | stringified value |
+
 Example: `+XOD:3781:5:3.141592\r\n`
 
 ## Tweak values
@@ -25,6 +26,7 @@ Format: `TWK:nodeId:value\r\n`
   |------|------|-------------|
   | nodeId | integer | id of a tweak node |
   | value | any | value for the tweak node's output pin, generated code will know what type of value to expect |
+
 Example: `TWK:5:Hello there\r\n`
 
 ## Report errors
@@ -71,4 +73,3 @@ Direction: IDE -> Board
 Since: ???
 
 Direction: IDE -> Board
-
