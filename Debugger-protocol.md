@@ -44,11 +44,18 @@ Format: `+XOD_ERR:tNow:nodeId:errType\r\n`
   | errType | integer | error type code |
   | ??? | integer | "bird number" |
 
-## Pause execution before... (add breakpoint)
+## Add breakpoint (Pause execution before node...)
 
 Since: ???
 
 Direction: IDE -> Board
+
+## Remove breakpoint
+
+Since: ???
+
+Direction: IDE -> Board
+
 
 ## Step forward
 
