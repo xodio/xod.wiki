@@ -1,6 +1,6 @@
 ## Prepare CHANGELOG
 
-Complete `./CHANGELOG.md` with changes done since the last published release. Place the changes under the top section labeled `## Not yet released`. Create the section if necessary.
+Complete `./CHANGELOG.md` with changes done since the last published release. Use the [list of the most recent PRs](https://github.com/xodio/xod/pulls?utf8=%E2%9C%93&q=is%3Apr+sort%3Aupdated-desc+) as a basis for the list. Place the changes under the top section labeled `## Not yet released`. Create the section if necessary.
 
 Use [commits log](https://github.com/xodio/xod/commits/master) and [PR log](https://github.com/xodio/xod/pulls?q=is%3Apr+is%3Aclosed+sort%3Aupdated-desc) to craft the log. Use a natural language to describe the changes. It should be clear to xoders.
 
