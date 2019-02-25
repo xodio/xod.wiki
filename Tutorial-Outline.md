@@ -1,3 +1,14 @@
+The built-in XOD tutorial is aimed to introduce (Pete)[https://github.com/xodio/xod/wiki/Pete] to the wonderful world of physical computing.
+
+A few principles behind the tutorial are:
+
+- Each lesson carries a small portion of knowledge. One new concept per lesson is an ideal target. See [Codecademy](https://www.codecademy.com/learn/introduction-to-javascript) for inspiration.
+- Each lesson strives to be a try-play-improve loop
+- Every patch used in lessons is functional in its initial state
+- Use simulation as long as possible postponing the requirement of physical hardware; this covers a wider audience
+- Concentrate hardware introduction in a single span so that people who lack the hardware could jump the section and fallback to tweaks/watches
+- Use only hardware available with the most popular Arduino starter kits such as Arduino.cc Starter Kit or Sparkfun Inventor Kit
+
 Name|Knowledge|Initial Patch|Tasks|Extra notes|
 ----|---------|-------------|-----|-----------|
 hello|Project browser|clock + count + watch|Go to 02-simulate|
