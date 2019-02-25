@@ -44,6 +44,6 @@ slow-down|continuously, UPD pulse|clock + tmp36 + thermometer + text-lcd|Play, a
 string-formatting|concat, format-number|clock + tmp36 + format-number + concat + text-lcd|Play, adjust rounding, suffix, and prefix|Hack to output ° symbol
 units-of-measure|c-to-f|clock + tmp36 + c-to-f + text-lcd-16x2|Add if-else to switch between °C and °F|
 |:triangular_flag_on_post: __Patch nodes__|||
-traffic-light|terminals|3× led + delay + terminals|Add terminal for Green|
+traffic-light|terminals|3× led + delay + terminals|(a) Add terminal for Green, (b) Provide patch description|
 use-patch-nodes|How terminals become pins|4× traffic-light|(a) Play, adjust delays, (b) Add flashing green state|
 discover|Drill down, niix, run tab-tests|4× traffic-light|(a) Discover: drill-down to led/delay, (b) open not-implemented in xod, (c) run tab-tests|
