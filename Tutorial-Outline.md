@@ -24,7 +24,7 @@ flip-flop|Learn flip-flop|clock + flip-flop + watch|(a) Replace clock with tweak
 if-else|Node if-else|tweak-boolean + if-else + 2× clock + 2× count + watch|(a) Play to choose watch source (b) Replace tweak-boolean with flip-flop driven by clock|
 strings|Introduce strings|clock + flip-flop + if-else + watch|(a) Observe Hello/World switching (b) Bind XOD/Cool|
 |:triangular_flag_on_post: __Hardware__|||
-upload|Learn to upload|clock + flip-flop + led|Play with blink interval|Schemes are always available on the web
+upload|Learn to upload|clock + flip-flop + led|Play with blink interval|Schemes are always available on the web. If you have no hardware, skip to Patterns, replace hardware nodes with watches and tweaks
 led|Learn LED node and PORT|clock + flip-flop + led@13, uncofigured led|(a) Set the port value, (b) Add tweak-number to control brightness|
 button|Get familiar with button|button + watch, led|(a) Observe button values, (b) Make tactile switch by introducing flip-flop|
 pot|Get familiar with pot|pot + watch|(a) Observe pot values, (b) Add LED and control its brightness|
