@@ -1,4 +1,4 @@
-The built-in XOD tutorial is aimed to introduce (Pete)[https://github.com/xodio/xod/wiki/Pete] to the wonderful world of physical computing.
+The built-in XOD tutorial is aimed to introduce [Pete](https://github.com/xodio/xod/wiki/Pete) to the wonderful world of physical computing.
 
 A few principles behind the tutorial are:
 
