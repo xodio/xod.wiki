@@ -93,7 +93,7 @@ Make a PR with updated changelog to perform review.
   # ...
   ```
 
-  (Check that all `xod*` libraries on https://xod.io/libs/ have the new version.)
+  (Check that all `xod*` libraries on https://xod.io/libs/?q=owner%3Axod, https://xod.io/libs/?q=owner%3Axod-dev etc have the new version.)
 
 ### Update xod-docs
 
