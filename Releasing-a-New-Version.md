@@ -83,7 +83,7 @@ Make a PR with updated changelog to perform review.
 
 ### Update XOD libraries
 
-- [ ] For each library in `./workspace/__lib__/xod` do `xodc publish --orgname=xod`:
+- [ ] For each library in `./workspace/__lib__/xod*` do a `xodc publish` on behalf of respective user:
   
   ```bash
   export XOD_USERNAME="your_xodio_username"
