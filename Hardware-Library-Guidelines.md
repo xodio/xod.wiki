@@ -26,9 +26,16 @@ Create quickstart nodes for the most common usage scenarios with the simplest in
 
 Decompose the device custom type to plain port and configuration parameter pins.
 
-## Quickstart nodes control pin
+## Quickstart nodes control pins
 
-If the function managed by a quickstart node is idempotent, use boolean `ACT` for control; otherwise, use pulse `UPD` bound to “Continuously”.
+If the function managed by an _actuator_ quickstart node is idempotent (e.g. LED, servo, text LCD), use boolean `ACT` for control; otherwise, use pulse `UPD`.
+
+If the function managed by a _sensor_ quickstart node presumes fast polling (e.g. button, encoder), use boolean `ACT` for control; otherwise, use pulse `UPD`.
+
+Provide output counterparts for control inputs:
+
+- `ACT` → `ACK` (a hook to handle errors)
+- `UPD` → `OK` (may be a part of an imperative chain)
 
 ## Quickstart should throttle if necessary
 
