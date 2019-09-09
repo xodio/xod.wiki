@@ -80,6 +80,11 @@ Make a PR with updated changelog to perform review.
   
 - [ ] Merge the PR. This would start building new docker images on CI servers.
 
+### Publish packages to NPM
+
+```bash
+ls -d ./packages/* | grep -v "client" | xargs -I {} npm publish {}
+```
 
 ### Update XOD libraries
 
