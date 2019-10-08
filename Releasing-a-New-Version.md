@@ -83,7 +83,7 @@ Make a PR with updated changelog to perform review.
 ### Publish packages to NPM
 
 ```bash
-ls -d ./packages/* | grep -v "client" | xargs -I {} npm publish {}
+yarn build && ls -d ./packages/* | grep -v "client" | xargs -I {} npm publish {}
 ```
 
 ### Update XOD libraries
