@@ -17,12 +17,12 @@
 - [x] User defined types
 - [x] Built-in type “Byte”
 - [x] Built-in type “Port”
-- [ ] Built-in type “Color”
+- [ ] ~Built-in type “Color”~
 - [ ] List types
 - [x] Variadic nodes
-- [ ] Parametric polymorphism
-- [ ] Control signals / control data type
-- [ ] ~Errors and error handling~
+- [x] Parametric polymorphism
+- [ ] ~Control signals / control data type~
+- [x] Errors and error handling
 
 ## IDE features
 
@@ -31,7 +31,7 @@
 
 ## Interaction features
 
-- [ ] Debug `watch` counterparts (tweaks)
+- [x] Debug `watch` counterparts (tweaks)
 - [ ] Interactive desk / consoles
 - [ ] Parasytic Internet access
 
@@ -43,7 +43,7 @@
 
 ## Platform support
 
-- [ ] ESP8266
-- [ ] Arduino Uno Wi-Fi, Arduino MKR1000 with FOTA
+- [x] ESP8266
+- [x] Arduino Uno Wi-Fi, Arduino MKR1000 with FOTA
 - [ ] Teensy
 - [ ] BBC:Microbit
