@@ -94,6 +94,7 @@ yarn build && ls -d ./packages/* | grep -v "client" | xargs -I {} npm publish {}
   export XOD_USERNAME="your_xodio_username"
   export XOD_PASSWORD="your_xodio_password"
   ls -d ./workspace/__lib__/xod/* | xargs -I {} yarn xodc publish --on-behalf=xod {}
+  ls -d ./workspace/__lib__/xod-cloud/* | xargs -I {} yarn xodc publish --on-behalf=xod-cloud {}
   ls -d ./workspace/__lib__/xod-dev/* | xargs -I {} yarn xodc publish --on-behalf=xod-dev {}
   # ...
   ```
