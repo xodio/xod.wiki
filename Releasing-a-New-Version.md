@@ -89,14 +89,11 @@ yarn build && ls -d ./packages/* | grep -v "client" | xargs -I {} npm publish {}
 ### Update XOD libraries
 
 - [ ] For each library in `./workspace/__lib__/xod*` do a `xodc publish` on behalf of respective user:
-  
+
   ```bash
   export XOD_USERNAME="your_xodio_username"
   export XOD_PASSWORD="your_xodio_password"
-  ls -d ./workspace/__lib__/xod/* | xargs -I {} yarn xodc publish --on-behalf=xod {}
-  ls -d ./workspace/__lib__/xod-cloud/* | xargs -I {} yarn xodc publish --on-behalf=xod-cloud {}
-  ls -d ./workspace/__lib__/xod-dev/* | xargs -I {} yarn xodc publish --on-behalf=xod-dev {}
-  # ...
+  ./tools/publish-stdlib.sh
   ```
 
   (Check that all `xod*` libraries on https://xod.io/libs/?q=owner%3Axod, https://xod.io/libs/?q=owner%3Axod-dev etc have the new version.)
