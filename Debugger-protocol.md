@@ -59,7 +59,7 @@ Example of communication:
   | MCU | Watch-like | ... | And so on until... |
   | MCU | Watch-like | `+XOD:4001:1:\r\n` | The request ends with two lines with EOL |
   | PC | Tweak-like | `+XOD:1:53:HTTP/1.1 200 OK\r\nServer: Apache\r\nContent-Type: t` | The first chunk of response |
-  | MCU | Watch-like | `+XOD:5001:1:\6\r\n` | Microcontroller tells the PC that package is completely readen and it's ready to receive the next one |
+  | MCU | Watch-like | `+XOD:5001:1:\6\r\n` | Microcontroller tells the PC that package is completely read and it's ready to receive the next one |
   | PC | Tweak-like | `+XOD:1:53:ext/html; charset=utf-8\r\nDate: Tue, 5 May 2020 12:` | The second and so on... |
   | PC | Tweak-like | `+XOD:1:1:␄` | Connection closed |
 
