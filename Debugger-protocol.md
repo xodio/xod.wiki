@@ -40,7 +40,9 @@ On the most commands, the PC answers with the synchronous answer without any pre
 
 The data from the socket to the program is formatted as a Tweak value: `+XOD:nodeId:pkgSize:data\r\n`. As you see the default `value` of tweak value contains additional metadata: the package size. The program will read all characters, including `\r\n` until receiving all bytes specified with this metadata.
 
-When the socket is closed the PC sends to the program `EOT` (end of transmission, char code 4) character, prepended with the prefix.
+When the package is readen by microcontroller it sends back to the PC an `\6` character (acknowledge, char code 6), prepended with the watch-like prefix.
+
+When the socket is closed the PC sends to the program `␄` (end of transmission, char code 4) character, prepended with the tweak-like prefix.
 
 Example of communication:
 
@@ -57,6 +59,7 @@ Example of communication:
   | MCU | Watch-like | ... | And so on until... |
   | MCU | Watch-like | `+XOD:4001:1:\r\n` | The request ends with two lines with EOL |
   | PC | Tweak-like | `+XOD:1:53:HTTP/1.1 200 OK\r\nServer: Apache\r\nContent-Type: t` | The first chunk of response |
+  | MCU | Watch-like | `+XOD:5001:1:\6\r\n` | Microcontroller tells the PC that package is completely readen and it's ready to receive the next one |
   | PC | Tweak-like | `+XOD:1:53:ext/html; charset=utf-8\r\nDate: Tue, 5 May 2020 12:` | The second and so on... |
   | PC | Tweak-like | `+XOD:1:1:␄` | Connection closed |
 
