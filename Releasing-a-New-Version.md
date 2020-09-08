@@ -2,7 +2,7 @@
 
 Complete `./CHANGELOG.md` with changes done since the last published release. Place the changes under the top section labeled `## Not yet released`. Create the section if necessary.
 
-Use the [list of recent PRs](https://github.com/xodio/xod/pulls?q=is%3Apr+is%3Aclosed+sort%3Aupdated-desc) or something like `git log v0.41.0..master --merges --pretty="%C(yellow) %aI %C(green)%an %n %s %n %b %n"` to craft the log. Use a natural language to describe the changes. It should be clear to xoders.
+Use the [list of recent PRs](https://github.com/xodio/xod/pulls?q=is%3Apr+is%3Aclosed+sort%3Aupdated-desc) or something like `git log v0.41.0..master --merges --pretty="%s%n%b%n"` to craft the log. Use a natural language to describe the changes. It should be clear to xoders.
 
 Make a PR with updated changelog to perform review.
 
